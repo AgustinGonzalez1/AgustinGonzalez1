@@ -1,5 +1,5 @@
 {
-  "commits": 4497,
+  "commits": 4498,
   "contact_discord": "agustin.dev",
   "contact_email": "agus.devvv@gmail.com",
   "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
@@ -22,13 +22,13 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 872220,
-  "loc_deleted": 400723,
+  "loc_added": 872597,
+  "loc_deleted": 400903,
   "most_popular": [
     {
       "color": "#f1e05a",
       "name": "JavaScript",
-      "percent": 39.6
+      "percent": 39.7
     },
     {
       "color": "#41b883",
