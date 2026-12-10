@@ -25,7 +25,7 @@
   <line x1="38.0" y1="222.9" x2="180.0" y2="222.9" class="divider" />
   <text x="38" y="256.0" fill="#ff79c6" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;font-weight:bold;">Most Popular</text>
   <rect x="38" y="265.0" width="8" height="8" rx="2" fill="#f1e05a" />
-  <text x="52" y="273.0" fill="#f8f8f2" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">JavaScript <tspan fill="#6272a4">39.7%</tspan></text>
+  <text x="52" y="273.0" fill="#f8f8f2" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">JavaScript <tspan fill="#6272a4">39.8%</tspan></text>
   <rect x="38" y="282.0" width="8" height="8" rx="2" fill="#41b883" />
   <text x="52" y="290.0" fill="#f8f8f2" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">Vue.js <tspan fill="#6272a4">38.7%</tspan></text>
   <rect x="38" y="299.0" width="8" height="8" rx="2" fill="#61dafb" />
@@ -41,7 +41,7 @@
   <text x="218" y="47" class="line fadein" style="animation-delay:0.045s"><tspan fill="#8be9fd">OS</tspan><tspan fill="#6272a4"> ........................................ </tspan></text>
   <text x="638" y="47" text-anchor="end" class="line fadein" style="animation-delay:0.045s" fill="#f8f8f2">Linux, Windows</text>
   <text x="218" y="64" class="line fadein" style="animation-delay:0.09s"><tspan fill="#8be9fd">Uptime</tspan><tspan fill="#6272a4"> ................................ </tspan></text>
-  <text x="638" y="64" text-anchor="end" class="line fadein" style="animation-delay:0.09s" fill="#f8f8f2">3 years, 11 months</text>
+  <text x="638" y="64" text-anchor="end" class="line fadein" style="animation-delay:0.09s" fill="#f8f8f2">3 years, 12 months</text>
   <text x="218" y="81" class="line fadein" style="animation-delay:0.135s"><tspan fill="#8be9fd">IDE</tspan><tspan fill="#6272a4"> ............................................... </tspan></text>
   <text x="638" y="81" text-anchor="end" class="line fadein" style="animation-delay:0.135s" fill="#f8f8f2">VSCode</text>
   <text x="218" y="106" class="line fadein" style="animation-delay:0.18s"><tspan fill="#8be9fd">Languages.Programming</tspan><tspan fill="#6272a4"> ..... </tspan></text>
