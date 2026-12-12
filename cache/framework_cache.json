@@ -1,7 +1,7 @@
 {
   "AgustinGonzalez1/AgustinGonzalez1": {
     "frameworks": [],
-    "pushedAt": "2026-12-10T12:50:10Z"
+    "pushedAt": "2026-12-11T13:32:52Z"
   },
   "AgustinGonzalez1/AppClima": {
     "frameworks": [],
@@ -402,11 +402,11 @@
   },
   "NovigoTechnology/arandu_gestion": {
     "frameworks": [],
-    "pushedAt": "2026-12-10T18:51:29Z"
+    "pushedAt": "2026-12-11T19:46:47Z"
   },
   "NovigoTechnology/csf_argentina": {
     "frameworks": [],
-    "pushedAt": "2026-12-09T14:25:00Z"
+    "pushedAt": "2026-12-11T20:11:28Z"
   },
   "NovigoTechnology/hefesto": {
     "frameworks": [],
@@ -422,7 +422,7 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-10T18:48:16Z"
+    "pushedAt": "2026-12-11T19:59:31Z"
   },
   "NovigoTechnology/nagus-docs": {
     "frameworks": [],
@@ -432,7 +432,7 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-10T18:50:11Z"
+    "pushedAt": "2026-12-11T19:55:39Z"
   },
   "NovigoTechnology/nvg_base": {
     "frameworks": [
