@@ -1,7 +1,7 @@
 {
   "AgustinGonzalez1/AgustinGonzalez1": {
     "frameworks": [],
-    "pushedAt": "2026-12-13T11:31:41Z"
+    "pushedAt": "2026-12-14T12:18:33Z"
   },
   "AgustinGonzalez1/AppClima": {
     "frameworks": [],
@@ -292,7 +292,7 @@
       "astro",
       "react"
     ],
-    "pushedAt": "2026-11-15T23:15:34Z"
+    "pushedAt": "2026-12-15T16:52:04Z"
   },
   "AgustinGonzalez1/project_z4": {
     "frameworks": [
@@ -348,7 +348,7 @@
   },
   "AgustinGonzalez1/scrapping-bot-whatsapp": {
     "frameworks": [],
-    "pushedAt": "2026-12-02T13:14:47Z"
+    "pushedAt": "2026-12-15T18:04:58Z"
   },
   "AgustinGonzalez1/segundaPreEntrega-RicardoAgustinGonzalez": {
     "frameworks": [],
@@ -402,11 +402,11 @@
   },
   "NovigoTechnology/arandu_gestion": {
     "frameworks": [],
-    "pushedAt": "2026-12-14T00:18:46Z"
+    "pushedAt": "2026-12-15T14:32:54Z"
   },
   "NovigoTechnology/csf_argentina": {
     "frameworks": [],
-    "pushedAt": "2026-12-11T20:11:28Z"
+    "pushedAt": "2026-12-15T14:30:57Z"
   },
   "NovigoTechnology/hefesto": {
     "frameworks": [],
@@ -422,7 +422,7 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-14T12:12:49Z"
+    "pushedAt": "2026-12-15T14:33:05Z"
   },
   "NovigoTechnology/nagus-docs": {
     "frameworks": [],
@@ -432,13 +432,13 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-14T12:11:26Z"
+    "pushedAt": "2026-12-15T18:00:21Z"
   },
   "NovigoTechnology/nvg_base": {
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-13T16:11:01Z"
+    "pushedAt": "2026-12-15T13:20:25Z"
   },
   "_version": 2,
   "mintecc/project_z4": {

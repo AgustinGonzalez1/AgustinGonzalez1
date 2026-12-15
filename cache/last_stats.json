@@ -1,5 +1,5 @@
 {
-  "commits": 4498,
+  "commits": 4502,
   "contact_discord": "agustin.dev",
   "contact_email": "agus.devvv@gmail.com",
   "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
@@ -22,13 +22,13 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 872597,
-  "loc_deleted": 400903,
+  "loc_added": 872775,
+  "loc_deleted": 401038,
   "most_popular": [
     {
       "color": "#f1e05a",
       "name": "JavaScript",
-      "percent": 39.8
+      "percent": 40.2
     },
     {
       "color": "#41b883",
@@ -60,6 +60,6 @@
   "repos_contributed": 27,
   "repos_owned": 76,
   "stars": 3,
-  "uptime": "3 years, 12 months",
+  "uptime": "4 years, 0 months",
   "username": "AgustinGonzalez1"
 }
