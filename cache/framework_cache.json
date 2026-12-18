@@ -1,7 +1,7 @@
 {
   "AgustinGonzalez1/AgustinGonzalez1": {
     "frameworks": [],
-    "pushedAt": "2026-12-16T10:56:41Z"
+    "pushedAt": "2026-12-17T04:33:57Z"
   },
   "AgustinGonzalez1/AppClima": {
     "frameworks": [],
@@ -402,15 +402,15 @@
   },
   "NovigoTechnology/arandu_gestion": {
     "frameworks": [],
-    "pushedAt": "2026-12-16T18:04:23Z"
+    "pushedAt": "2026-12-17T19:58:14Z"
   },
   "NovigoTechnology/csf_argentina": {
     "frameworks": [],
-    "pushedAt": "2026-12-17T03:15:34Z"
+    "pushedAt": "2026-12-17T16:46:56Z"
   },
   "NovigoTechnology/hefesto": {
     "frameworks": [],
-    "pushedAt": "2026-12-16T13:29:00Z"
+    "pushedAt": "2026-12-18T03:02:41Z"
   },
   "NovigoTechnology/heracles": {
     "frameworks": [
@@ -422,7 +422,7 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-17T03:07:00Z"
+    "pushedAt": "2026-12-17T12:19:52Z"
   },
   "NovigoTechnology/nagus-docs": {
     "frameworks": [],
@@ -432,13 +432,13 @@
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-16T13:27:49Z"
+    "pushedAt": "2026-12-17T18:45:42Z"
   },
   "NovigoTechnology/nvg_base": {
     "frameworks": [
       "vue"
     ],
-    "pushedAt": "2026-12-16T23:09:25Z"
+    "pushedAt": "2026-12-17T18:31:05Z"
   },
   "_version": 2,
   "mintecc/project_z4": {
