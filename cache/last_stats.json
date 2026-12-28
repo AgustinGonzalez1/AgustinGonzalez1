@@ -1,5 +1,5 @@
 {
-  "commits": 4502,
+  "commits": 4531,
   "contact_discord": "agustin.dev",
   "contact_email": "agus.devvv@gmail.com",
   "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
@@ -22,38 +22,38 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 878915,
-  "loc_deleted": 405246,
+  "loc_added": 889689,
+  "loc_deleted": 416861,
   "most_popular": [
     {
       "color": "#f1e05a",
       "name": "JavaScript",
-      "percent": 39.3
+      "percent": 39.5
     },
     {
       "color": "#41b883",
       "name": "Vue.js",
-      "percent": 38.7
+      "percent": 39.1
     },
     {
       "color": "#61dafb",
       "name": "React",
-      "percent": 30.7
+      "percent": 30.2
     },
     {
       "color": "#3178c6",
       "name": "TypeScript",
-      "percent": 19.8
+      "percent": 19.5
     },
     {
       "color": "#8b8b8b",
       "name": "Express",
-      "percent": 13.3
+      "percent": 13.1
     },
     {
       "color": "#ffffff",
       "name": "Next.js",
-      "percent": 10.7
+      "percent": 10.5
     }
   ],
   "os_list": "Linux, Windows",
