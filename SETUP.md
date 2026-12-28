@@ -6,7 +6,7 @@ Steps to get the stats card generating for real, both locally and in CI.
 
 The script needs a token with access to your commit/contribution history,
 including private repos (to count private commits and private LOC), stars,
-followers, etc.
+followers, etc. Repos the token can't see are not counted.
 
 1. Go to **GitHub → Settings → Developer settings → Personal access tokens**.
 2. You can use either type:
@@ -23,8 +23,7 @@ followers, etc.
      - `repo` — full control of private repositories (needed to read
        private repo languages, pushed dates and contributor stats for LOC)
      - `read:user` — read profile info (follower count)
-     - `read:org` (optional) — only needed if you want contributed repos
-       inside orgs counted accurately
+     - `read:org` — needed to count your commits in organization repos
 
    Classic tokens are the ones documented to work with all the GraphQL
    fields used here (`contributionsCollection`, `repositoriesContributedTo`,
@@ -73,26 +72,47 @@ export ACCESS_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 python3 today.py
 ```
 
-This writes/updates `dark_mode.svg`, `light_mode.svg`, and
-`cache/loc_cache.json` + `cache/framework_cache.json` + `cache/last_stats.json`
-in the project root. Open the SVGs directly in a browser to check the layout:
+If you're logged in with the GitHub CLI you can skip the token:
+`ACCESS_TOKEN=$(gh auth token) python3 today.py`.
+
+This writes `dark_mode.svg`, `light_mode.svg`, `cache/commits_cache.json` and
+`cache/last_stats.json`. Open the SVGs in a browser to check the layout:
 
 ```bash
 xdg-open dark_mode.svg
 ```
 
-The first real run will be slow-ish (it scans contributor stats, and walks
-each repo's full file tree looking for every `package.json` -- root and
-subfolders, so monorepos like `packages/frontend/package.json` are found
-too -- for every repo you own **and** every repo you've committed to
-elsewhere). Subsequent runs are much faster because `cache/loc_cache.json`
-and `cache/framework_cache.json` both skip any repo whose `pushedAt`
-timestamp hasn't changed since the last scan.
+Run the tests with `python3 -m unittest discover tests`.
 
-Note: because "Lines of Code" and "Most Popular" now include repos you've
-committed to but don't own, both numbers can be a bit larger than before
-this changed — that's intentional, it's meant to reflect all your real
-code, not just your own repos.
+### How the numbers are calculated
+
+- **Commits**: commits authored by you on the default branch of every repo the
+  token can see (yours, your organizations' and other people's), without
+  merges. A commit present in several repos counts once.
+- **Lines of Code**: lines added and deleted in those commits, file by file.
+  Docs, data and config (Markdown, MDX, JSON, YAML...) count too. Lockfiles,
+  builds, minified files and dependencies don't, unless you set
+  `COUNT_GENERATED = True` in `today.py`.
+- **Contributions**: the number behind GitHub's green calendar: commits, pull
+  requests, reviews and issues, private ones included.
+- **Pull Requests / Merged**: pull requests you opened, and how many of them
+  were merged.
+- **Technologies**: share of your added lines of code, languages and
+  frameworks together. Each line counts once: for its framework if it has one
+  (by file type and the closest `package.json`, `requirements.txt` or
+  `pyproject.toml`), and for its language otherwise. So "JavaScript" means
+  JavaScript without a framework, and the list adds up to 100%.
+- **Contributed**: repos you don't own that have commits of yours.
+
+To leave out a commit that only copies existing code, add its hash to
+`EXCLUDED_COMMITS` in `today.py`.
+
+Every commit is downloaded once and cached by hash in
+`cache/commits_cache.json`, so daily runs take seconds. If you change the
+rules in `src/classify.py`, bump `CACHE_VERSION` in `src/scan.py`: the next
+run reads everything again (one API request per commit, several minutes).
+The cache identifies repos by GitHub's opaque id, never by name, because this
+repo is public.
 
 ## 5. Push to GitHub
 
@@ -104,7 +124,7 @@ as-is, or update the URLs in `README.md` if you rename anything.
 
 ## 6. Trigger the workflow
 
-- It runs automatically once a day at 00:00 UTC (`cron: "0 0 * * *"`).
+- It runs automatically every 6 hours, and on every push that changes the code.
 - To run it on demand: **Actions tab → "Update profile stats" → Run
   workflow**.
 
@@ -118,6 +138,8 @@ since visitors land on your *profile*, not this repo's page.
 
 ## Troubleshooting
 
+- **The card stopped updating**: the token behind the `ACCESS_TOKEN` secret
+  probably expired (the log says `401`). Create a new one and update the secret.
 - **403 / rate limit errors**: the script already retries with backoff and
   sleeps until the rate-limit reset when it hits a hard limit — just let it
   run, or check the Action logs for how long it's sleeping.

@@ -1,82 +1,56 @@
-<svg width="662" height="405" viewBox="0 0 662 405" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="neofetch-style GitHub stats for AgustinGonzalez1">
-  
-    <style>
-      text { font-family: 'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace; font-size: 12px; }
-      .prompt { font-size: 14px; }
-      .section { font-weight: bold; font-size: 12px; }
-      .line { font-size: 12px; }
-      .divider { stroke: #d0d7de; stroke-width: 1; }
-      .hr { stroke: #afb8c1; stroke-width: 1; stroke-dasharray: 2,2; }
-      .fadein {
-        opacity: 0;
-        animation: fadeIn 0.5s ease-out forwards;
-      }
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateX(-4px); }
-        to   { opacity: 1; transform: translateX(0); }
-      }
-    </style>
-    
-  <rect x="0" y="0" width="662" height="405" rx="10" fill="#fdf6e3" stroke="#d0d7de" />
-  <rect x="24" y="20.0" width="170" height="371.0" rx="8" fill="none" stroke="#d0d7de" stroke-width="1" />
-  <g transform="translate(35.9,45.0)" fill="#4a2f8a" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;"><text x="0" y="13.8" xml:space="preserve">███               ███</text><text x="0" y="27.6" xml:space="preserve"> ███             ███ </text><text x="0" y="41.4" xml:space="preserve">  ███           ███  </text><text x="0" y="55.2" xml:space="preserve">   ███         ███   </text><text x="0" y="69.0" xml:space="preserve">    ███       ███    </text><text x="0" y="82.8" xml:space="preserve">     ███     ███     </text><text x="0" y="96.6" xml:space="preserve">      ███   ███      </text><text x="0" y="110.4" xml:space="preserve">       ███ ███       </text><text x="0" y="124.2" xml:space="preserve">        █████        </text><text x="0" y="138.0" xml:space="preserve">         ███         </text><text x="0" y="151.8" xml:space="preserve">        █████        </text></g>
-  <g transform="translate(28.9,38.0)" fill-opacity="0.55" fill="#c9b3f5" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;"><text x="0" y="13.8" xml:space="preserve">███               ███</text><text x="0" y="27.6" xml:space="preserve"> ███             ███ </text><text x="0" y="41.4" xml:space="preserve">  ███           ███  </text><text x="0" y="55.2" xml:space="preserve">   ███         ███   </text><text x="0" y="69.0" xml:space="preserve">    ███       ███    </text><text x="0" y="82.8" xml:space="preserve">     ███     ███     </text><text x="0" y="96.6" xml:space="preserve">      ███   ███      </text><text x="0" y="110.4" xml:space="preserve">       ███ ███       </text><text x="0" y="124.2" xml:space="preserve">        █████        </text><text x="0" y="138.0" xml:space="preserve">         ███         </text><text x="0" y="151.8" xml:space="preserve">        █████        </text></g>
-  <g transform="translate(30.9,40.0)" fill="#8250df" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;"><text x="0" y="13.8" xml:space="preserve">███               ███</text><text x="0" y="27.6" xml:space="preserve"> ███             ███ </text><text x="0" y="41.4" xml:space="preserve">  ███           ███  </text><text x="0" y="55.2" xml:space="preserve">   ███         ███   </text><text x="0" y="69.0" xml:space="preserve">    ███       ███    </text><text x="0" y="82.8" xml:space="preserve">     ███     ███     </text><text x="0" y="96.6" xml:space="preserve">      ███   ███      </text><text x="0" y="110.4" xml:space="preserve">       ███ ███       </text><text x="0" y="124.2" xml:space="preserve">        █████        </text><text x="0" y="138.0" xml:space="preserve">         ███         </text><text x="0" y="151.8" xml:space="preserve">        █████        </text></g>
-  <line x1="38.0" y1="222.9" x2="180.0" y2="222.9" class="divider" />
-  <text x="38" y="256.0" fill="#cf222e" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:12px;font-weight:bold;">Most Popular</text>
-  <rect x="38" y="265.0" width="8" height="8" rx="2" fill="#f1e05a" />
-  <text x="52" y="273.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">JavaScript <tspan fill="#afb8c1">39.5%</tspan></text>
-  <rect x="38" y="282.0" width="8" height="8" rx="2" fill="#41b883" />
-  <text x="52" y="290.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">Vue.js <tspan fill="#afb8c1">39.1%</tspan></text>
-  <rect x="38" y="299.0" width="8" height="8" rx="2" fill="#61dafb" />
-  <text x="52" y="307.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">React <tspan fill="#afb8c1">30.2%</tspan></text>
-  <rect x="38" y="316.0" width="8" height="8" rx="2" fill="#3178c6" />
-  <text x="52" y="324.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">TypeScript <tspan fill="#afb8c1">19.5%</tspan></text>
-  <rect x="38" y="333.0" width="8" height="8" rx="2" fill="#8b8b8b" />
-  <text x="52" y="341.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">Express <tspan fill="#afb8c1">13.1%</tspan></text>
-  <rect x="38" y="350.0" width="8" height="8" rx="2" fill="#ffffff" />
-  <text x="52" y="358.0" fill="#24292f" style="font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace;font-size:11px;">Next.js <tspan fill="#afb8c1">10.5%</tspan></text>
-  <text x="218" y="30" class="prompt fadein" style="animation-delay:0.0s"><tspan fill="#1a7f37" font-weight="bold">AgustinGonzalez1</tspan><tspan fill="#24292f">@</tspan><tspan fill="#1a7f37" font-weight="bold">github</tspan></text>
-  <line x1="421.2" y1="26" x2="638" y2="26" class="hr" />
-  <text x="218" y="47" class="line fadein" style="animation-delay:0.045s"><tspan fill="#0969da">OS</tspan><tspan fill="#afb8c1"> ........................................ </tspan></text>
-  <text x="638" y="47" text-anchor="end" class="line fadein" style="animation-delay:0.045s" fill="#24292f">Linux, Windows</text>
-  <text x="218" y="64" class="line fadein" style="animation-delay:0.09s"><tspan fill="#0969da">Uptime</tspan><tspan fill="#afb8c1"> ................................. </tspan></text>
-  <text x="638" y="64" text-anchor="end" class="line fadein" style="animation-delay:0.09s" fill="#24292f">4 years, 0 months</text>
-  <text x="218" y="81" class="line fadein" style="animation-delay:0.135s"><tspan fill="#0969da">IDE</tspan><tspan fill="#afb8c1"> ............................................... </tspan></text>
-  <text x="638" y="81" text-anchor="end" class="line fadein" style="animation-delay:0.135s" fill="#24292f">VSCode</text>
-  <text x="218" y="106" class="line fadein" style="animation-delay:0.18s"><tspan fill="#0969da">Languages.Programming</tspan><tspan fill="#afb8c1"> ..... </tspan></text>
-  <text x="638" y="106" text-anchor="end" class="line fadein" style="animation-delay:0.18s" fill="#24292f">JavaScript, TypeScript, Python</text>
-  <text x="218" y="123" class="line fadein" style="animation-delay:0.225s"><tspan fill="#0969da">Frameworks</tspan><tspan fill="#afb8c1"> ............... </tspan></text>
-  <text x="638" y="123" text-anchor="end" class="line fadein" style="animation-delay:0.225s" fill="#24292f">React, Next.js, Vue.js, Node.js</text>
-  <text x="218" y="140" class="line fadein" style="animation-delay:0.27s"><tspan fill="#0969da">Languages.Real</tspan><tspan fill="#afb8c1"> ................................... </tspan></text>
-  <text x="638" y="140" text-anchor="end" class="line fadein" style="animation-delay:0.27s" fill="#24292f">Spanish</text>
-  <text x="218" y="165" class="section fadein" fill="#cf222e" style="animation-delay:0.315s">Hobbies</text>
-  <line x1="278.4" y1="161.5" x2="638" y2="161.5" class="hr" />
-  <text x="218" y="182" class="line fadein" style="animation-delay:0.36s"><tspan fill="#0969da">Hobbies.Software</tspan><tspan fill="#afb8c1"> ............................ </tspan></text>
-  <text x="638" y="182" text-anchor="end" class="line fadein" style="animation-delay:0.36s" fill="#24292f">Web Scraping</text>
-  <text x="218" y="199" class="line fadein" style="animation-delay:0.405s"><tspan fill="#0969da">Hobbies.Real</tspan><tspan fill="#afb8c1"> ....................... </tspan></text>
-  <text x="638" y="199" text-anchor="end" class="line fadein" style="animation-delay:0.405s" fill="#24292f">Making YouTube videos</text>
-  <text x="218" y="224" class="section fadein" fill="#cf222e" style="animation-delay:0.45s">Contact</text>
-  <line x1="278.4" y1="220.5" x2="638" y2="220.5" class="hr" />
-  <text x="218" y="241" class="line fadein" style="animation-delay:0.495s"><tspan fill="#0969da">Email</tspan><tspan fill="#afb8c1"> ............................... </tspan></text>
-  <text x="638" y="241" text-anchor="end" class="line fadein" style="animation-delay:0.495s" fill="#24292f">agus.devvv@gmail.com</text>
-  <text x="218" y="258" class="line fadein" style="animation-delay:0.54s"><tspan fill="#0969da">LinkedIn</tspan><tspan fill="#afb8c1"> .......... </tspan></text>
-  <text x="638" y="258" text-anchor="end" class="line fadein" style="animation-delay:0.54s" fill="#24292f">linkedin.com/in/ricardoagustingonzalez</text>
-  <text x="218" y="275" class="line fadein" style="animation-delay:0.585s"><tspan fill="#0969da">Discord</tspan><tspan fill="#afb8c1"> ...................................... </tspan></text>
-  <text x="638" y="275" text-anchor="end" class="line fadein" style="animation-delay:0.585s" fill="#24292f">agustin.dev</text>
-  <text x="218" y="292" class="line fadein" style="animation-delay:0.63s"><tspan fill="#0969da">Portfolio</tspan><tspan fill="#afb8c1"> ............................ </tspan></text>
-  <text x="638" y="292" text-anchor="end" class="line fadein" style="animation-delay:0.63s" fill="#24292f">www.vulcanis.com.ar</text>
-  <text x="218" y="317" class="section fadein" fill="#cf222e" style="animation-delay:0.675s">GitHub Stats</text>
-  <line x1="314.4" y1="313.5" x2="638" y2="313.5" class="hr" />
-  <text x="218" y="334" class="line fadein" style="animation-delay:0.72s"><tspan fill="#0969da">Repos</tspan><tspan fill="#afb8c1"> ........... </tspan></text>
-  <text x="463.52" y="334" text-anchor="end" class="line fadein" style="animation-delay:0.72s" fill="#24292f">76 {Contrib: 27}</text>
-  <text x="487.52" y="334" class="line fadein" style="animation-delay:0.72s"><tspan fill="#0969da">Stars</tspan><tspan fill="#afb8c1"> ............. </tspan></text>
-  <text x="638" y="334" text-anchor="end" class="line fadein" style="animation-delay:0.72s" fill="#24292f">3</text>
-  <text x="218" y="351" class="line fadein" style="animation-delay:0.765s"><tspan fill="#0969da">Commits</tspan><tspan fill="#afb8c1"> .................... </tspan></text>
-  <text x="463.52" y="351" text-anchor="end" class="line fadein" style="animation-delay:0.765s" fill="#24292f">4,531</text>
-  <text x="487.52" y="351" class="line fadein" style="animation-delay:0.765s"><tspan fill="#0969da">Followers</tspan><tspan fill="#afb8c1"> ........ </tspan></text>
-  <text x="638" y="351" text-anchor="end" class="line fadein" style="animation-delay:0.765s" fill="#24292f">10</text>
-  <text x="218" y="368" class="line fadein" style="animation-delay:0.81s"><tspan fill="#0969da">Lines of Code</tspan><tspan fill="#afb8c1"> ............ </tspan></text>
-  <text x="463.52" y="368" text-anchor="end" class="line fadein" style="animation-delay:0.81s" fill="#24292f">472,828</text>
-  <text x="638" y="368" text-anchor="end" class="line fadein" style="animation-delay:0.81s"><tspan fill="#1a7f37">889,689++</tspan><tspan fill="#24292f">  </tspan><tspan fill="#cf222e">416,861--</tspan></text>
+<svg width="681" height="455" viewBox="0 0 681 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="card-title">
+  <title id="card-title">GitHub stats for AgustinGonzalez1: Vue.js 26.8%, React 20.9%, JavaScript 8.2%, HTML 8.1%, Next.js 7.9%, Express 7.6%, CSS 7.3%, Python 5.8%, Astro 3.6%, Other 3.8%</title>
+  <style>
+    text { font: 12px 'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace; font-variant-ligatures: none; white-space: pre; }
+    .title { font-size: 14px; font-weight: bold; }
+    .bold { font-weight: bold; }
+    .small { font-size: 11px; }
+    .in { animation: in .5s ease-out backwards; }
+    .bar { transform-origin: 40px 0; animation: grow 1s ease-out backwards; }
+    .cursor { animation: blink 1.2s step-end infinite; }
+    @keyframes in { from { opacity: 0; transform: translateX(-4px); } }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .in, .bar, .cursor { animation: none; } }
+  </style>
+  <linearGradient id="logo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#a97bf5" /><stop offset="1" stop-color="#6f3fd0" />
+  </linearGradient>
+  <rect x=".5" y=".5" width="680" height="454" rx="10" fill="#fdf6e3" stroke="#d3c9ae" />
+  <rect x="24" y="24" width="184" height="411" rx="8" fill="#f7eed6" stroke="#d3c9ae" />
+  <g transform="translate(45 57)"><path d="M0 0h24v9h-24zM114 0h24v9h-24zM6 9h24v9h-24zM108 9h24v9h-24zM12 18h24v9h-24zM102 18h24v9h-24zM18 27h24v9h-24zM96 27h24v9h-24zM24 36h24v9h-24zM90 36h24v9h-24zM30 45h24v9h-24zM84 45h24v9h-24zM36 54h24v9h-24zM78 54h24v9h-24zM42 63h24v9h-24zM72 63h24v9h-24zM48 72h42v9h-42zM54 81h30v9h-30zM54 90h30v9h-30z" transform="translate(5 5)" fill="#d5c3ee" /><path d="M0 0h24v9h-24zM114 0h24v9h-24zM6 9h24v9h-24zM108 9h24v9h-24zM12 18h24v9h-24zM102 18h24v9h-24zM18 27h24v9h-24zM96 27h24v9h-24zM24 36h24v9h-24zM90 36h24v9h-24zM30 45h24v9h-24zM84 45h24v9h-24zM36 54h24v9h-24zM78 54h24v9h-24zM42 63h24v9h-24zM72 63h24v9h-24zM48 72h42v9h-42zM54 81h30v9h-30zM54 90h30v9h-30z" fill="url(#logo)" /></g>
+  <text x="40" y="204" fill="#bf2c6b" class="bold" textLength="86.4">Technologies</text>
+  <clipPath id="bar"><rect x="40" y="214" width="152" height="7" rx="3.5" /></clipPath>
+  <g clip-path="url(#bar)"><g class="bar"><rect x="40" y="214" width="40.74" height="7" fill="#41b883" /><rect x="80.74" y="214" width="31.77" height="7" fill="#61dafb" /><rect x="112.5" y="214" width="12.46" height="7" fill="#f1e05a" /><rect x="124.97" y="214" width="12.31" height="7" fill="#e34c26" /><rect x="137.28" y="214" width="12.01" height="7" fill="#24292f" /><rect x="149.29" y="214" width="11.55" height="7" fill="#a3d139" /><rect x="160.84" y="214" width="11.1" height="7" fill="#a371f7" /><rect x="171.94" y="214" width="8.82" height="7" fill="#ffb86c" /><rect x="180.75" y="214" width="5.47" height="7" fill="#ff7ad9" /><rect x="186.22" y="214" width="5.78" height="7" fill="#6e7681" /></g></g>
+  <rect x="40" y="230" width="8" height="8" rx="2" fill="#41b883" /><text x="55" y="238" fill="#24292f" class="small" textLength="39.6">Vue.js</text><text x="192" y="238" fill="#656049" class="small" text-anchor="end" textLength="33">26.8%</text>
+  <rect x="40" y="248" width="8" height="8" rx="2" fill="#61dafb" /><text x="55" y="256" fill="#24292f" class="small" textLength="33">React</text><text x="192" y="256" fill="#656049" class="small" text-anchor="end" textLength="33">20.9%</text>
+  <rect x="40" y="266" width="8" height="8" rx="2" fill="#f1e05a" /><text x="55" y="274" fill="#24292f" class="small" textLength="66">JavaScript</text><text x="192" y="274" fill="#656049" class="small" text-anchor="end" textLength="26.4">8.2%</text>
+  <rect x="40" y="284" width="8" height="8" rx="2" fill="#e34c26" /><text x="55" y="292" fill="#24292f" class="small" textLength="26.4">HTML</text><text x="192" y="292" fill="#656049" class="small" text-anchor="end" textLength="26.4">8.1%</text>
+  <rect x="40" y="302" width="8" height="8" rx="2" fill="#24292f" /><text x="55" y="310" fill="#24292f" class="small" textLength="46.2">Next.js</text><text x="192" y="310" fill="#656049" class="small" text-anchor="end" textLength="26.4">7.9%</text>
+  <rect x="40" y="320" width="8" height="8" rx="2" fill="#a3d139" /><text x="55" y="328" fill="#24292f" class="small" textLength="46.2">Express</text><text x="192" y="328" fill="#656049" class="small" text-anchor="end" textLength="26.4">7.6%</text>
+  <rect x="40" y="338" width="8" height="8" rx="2" fill="#a371f7" /><text x="55" y="346" fill="#24292f" class="small" textLength="19.8">CSS</text><text x="192" y="346" fill="#656049" class="small" text-anchor="end" textLength="26.4">7.3%</text>
+  <rect x="40" y="356" width="8" height="8" rx="2" fill="#ffb86c" /><text x="55" y="364" fill="#24292f" class="small" textLength="39.6">Python</text><text x="192" y="364" fill="#656049" class="small" text-anchor="end" textLength="26.4">5.8%</text>
+  <rect x="40" y="374" width="8" height="8" rx="2" fill="#ff7ad9" /><text x="55" y="382" fill="#24292f" class="small" textLength="33">Astro</text><text x="192" y="382" fill="#656049" class="small" text-anchor="end" textLength="26.4">3.6%</text>
+  <rect x="40" y="392" width="8" height="8" rx="2" fill="#6e7681" /><text x="55" y="400" fill="#24292f" class="small" textLength="33">Other</text><text x="192" y="400" fill="#656049" class="small" text-anchor="end" textLength="26.4">3.8%</text>
+  <g class="in" style="animation-delay:0s"><text x="232" y="40" fill="#1a7f37" class="title" textLength="134.4">AgustinGonzalez1</text><text x="366.4" y="40" fill="#24292f" class="title">@</text><text x="374.8" y="40" fill="#1a7f37" class="title" textLength="50.4">github</text><rect class="cursor" x="429.2" y="29" width="8" height="14" fill="#1a7f37" /><path d="M445.2 36H656.8" stroke="#bdb596" stroke-dasharray="2 2" /></g>
+  <g class="in" style="animation-delay:0.04s"><text x="232" y="58" fill="#0860ca" textLength="28.8">Role</text><text x="268" y="58" fill="#bdb596" textLength="237.6">.................................</text><text x="656.8" y="58" fill="#24292f" text-anchor="end" textLength="144">Full Stack Developer</text></g>
+  <g class="in" style="animation-delay:0.08s"><text x="232" y="76" fill="#0860ca" textLength="57.6">Location</text><text x="296.8" y="76" fill="#bdb596" textLength="288">........................................</text><text x="656.8" y="76" fill="#24292f" text-anchor="end" textLength="64.8">Argentina</text></g>
+  <g class="in" style="animation-delay:0.12s"><text x="232" y="94" fill="#0860ca" textLength="14.4">OS</text><text x="253.6" y="94" fill="#bdb596" textLength="295.2">.........................................</text><text x="656.8" y="94" fill="#24292f" text-anchor="end" textLength="100.8">Linux, Windows</text></g>
+  <g class="in" style="animation-delay:0.16s"><text x="232" y="112" fill="#0860ca" textLength="43.2">Uptime</text><text x="282.4" y="112" fill="#bdb596" textLength="252">...................................</text><text x="656.8" y="112" fill="#24292f" text-anchor="end" textLength="115.2">4 years, 13 days</text></g>
+  <g class="in" style="animation-delay:0.2s"><text x="232" y="130" fill="#0860ca" textLength="21.6">IDE</text><text x="260.8" y="130" fill="#bdb596" textLength="345.6">................................................</text><text x="656.8" y="130" fill="#24292f" text-anchor="end" textLength="43.2">VSCode</text></g>
+  <g class="in" style="animation-delay:0.24s"><text x="232" y="148" fill="#0860ca" textLength="64.8">Languages</text><text x="304" y="148" fill="#bdb596" textLength="295.2">.........................................</text><text x="656.8" y="148" fill="#24292f" text-anchor="end" textLength="50.4">Spanish</text></g>
+  <g class="in" style="animation-delay:0.28s"><text x="232" y="175" fill="#bf2c6b" class="bold" textLength="50.4">Hobbies</text><path d="M291.4 171H656.8" stroke="#bdb596" stroke-dasharray="2 2" /></g>
+  <g class="in" style="animation-delay:0.32s"><text x="232" y="193" fill="#0860ca" textLength="115.2">Hobbies.Software</text><text x="354.4" y="193" fill="#bdb596" textLength="208.8">.............................</text><text x="656.8" y="193" fill="#24292f" text-anchor="end" textLength="86.4">Web Scraping</text></g>
+  <g class="in" style="animation-delay:0.36s"><text x="232" y="211" fill="#0860ca" textLength="86.4">Hobbies.Real</text><text x="325.6" y="211" fill="#bdb596" textLength="172.8">........................</text><text x="656.8" y="211" fill="#24292f" text-anchor="end" textLength="151.2">Making YouTube videos</text></g>
+  <g class="in" style="animation-delay:0.4s"><text x="232" y="238" fill="#bf2c6b" class="bold" textLength="50.4">Contact</text><path d="M291.4 234H656.8" stroke="#bdb596" stroke-dasharray="2 2" /></g>
+  <g class="in" style="animation-delay:0.44s"><text x="232" y="256" fill="#0860ca" textLength="36">Email</text><text x="275.2" y="256" fill="#bdb596" textLength="230.4">................................</text><text x="656.8" y="256" fill="#24292f" text-anchor="end" textLength="144">agus.devvv@gmail.com</text></g>
+  <g class="in" style="animation-delay:0.48s"><text x="232" y="274" fill="#0860ca" textLength="57.6">LinkedIn</text><text x="296.8" y="274" fill="#bdb596" textLength="79.2">...........</text><text x="656.8" y="274" fill="#24292f" text-anchor="end" textLength="273.6">linkedin.com/in/ricardoagustingonzalez</text></g>
+  <g class="in" style="animation-delay:0.52s"><text x="232" y="292" fill="#0860ca" textLength="50.4">Discord</text><text x="289.6" y="292" fill="#bdb596" textLength="280.8">.......................................</text><text x="656.8" y="292" fill="#24292f" text-anchor="end" textLength="79.2">agustin.dev</text></g>
+  <g class="in" style="animation-delay:0.56s"><text x="232" y="310" fill="#0860ca" textLength="64.8">Portfolio</text><text x="304" y="310" fill="#bdb596" textLength="208.8">.............................</text><text x="656.8" y="310" fill="#24292f" text-anchor="end" textLength="136.8">www.vulcanis.com.ar</text></g>
+  <g class="in" style="animation-delay:0.6s"><text x="232" y="337" fill="#bf2c6b" class="bold" textLength="86.4">GitHub Stats</text><path d="M327.4 333H656.8" stroke="#bdb596" stroke-dasharray="2 2" /></g>
+  <g class="in" style="animation-delay:0.64s"><text x="232" y="355" fill="#0860ca" textLength="36">Repos</text><text x="275.2" y="355" fill="#bdb596" textLength="50.4">.......</text><text x="476.8" y="355" fill="#24292f" text-anchor="end" textLength="144">76 {Contributed: 17}</text><text x="498.4" y="355" fill="#0860ca" textLength="36">Stars</text><text x="541.6" y="355" fill="#bdb596" textLength="100.8">..............</text><text x="656.8" y="355" fill="#24292f" text-anchor="end">3</text></g>
+  <g class="in" style="animation-delay:0.68s"><text x="232" y="373" fill="#0860ca" textLength="50.4">Commits</text><text x="289.6" y="373" fill="#bdb596" textLength="144">....................</text><text x="476.8" y="373" fill="#24292f" text-anchor="end" textLength="36">3,640</text><text x="498.4" y="373" fill="#0860ca" textLength="64.8">Followers</text><text x="570.4" y="373" fill="#bdb596" textLength="64.8">.........</text><text x="656.8" y="373" fill="#24292f" text-anchor="end" textLength="14.4">10</text></g>
+  <g class="in" style="animation-delay:0.72s"><text x="232" y="391" fill="#0860ca" textLength="93.6">Pull Requests</text><text x="332.8" y="391" fill="#bdb596" textLength="115.2">................</text><text x="476.8" y="391" fill="#24292f" text-anchor="end" textLength="21.6">897</text><text x="498.4" y="391" fill="#0860ca" textLength="43.2">Merged</text><text x="548.8" y="391" fill="#bdb596" textLength="79.2">...........</text><text x="656.8" y="391" fill="#24292f" text-anchor="end" textLength="21.6">853</text></g>
+  <g class="in" style="animation-delay:0.76s"><text x="232" y="409" fill="#0860ca" textLength="93.6">Contributions</text><text x="332.8" y="409" fill="#bdb596" textLength="100.8">..............</text><text x="476.8" y="409" fill="#24292f" text-anchor="end" textLength="36">5,601</text><text x="498.4" y="409" fill="#0860ca" textLength="64.8">Past year</text><text x="570.4" y="409" fill="#bdb596" textLength="43.2">......</text><text x="656.8" y="409" fill="#24292f" text-anchor="end" textLength="36">1,963</text></g>
+  <g class="in" style="animation-delay:0.8s"><text x="232" y="427" fill="#0860ca" textLength="93.6">Lines of Code</text><text x="332.8" y="427" fill="#bdb596" textLength="86.4">............</text><text x="476.8" y="427" fill="#24292f" text-anchor="end" textLength="50.4">220,254</text><text x="584.8" y="427" fill="#1a7f37" text-anchor="end" textLength="64.8">386,496++</text><text x="656.8" y="427" fill="#cf222e" text-anchor="end" textLength="64.8">166,242--</text></g>
 </svg>

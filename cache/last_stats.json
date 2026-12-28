@@ -1,65 +1,70 @@
 {
-  "commits": 4531,
+  "commits": 3640,
   "contact_discord": "agustin.dev",
   "contact_email": "agus.devvv@gmail.com",
   "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
   "contact_portfolio": "www.vulcanis.com.ar",
+  "contributions": 5601,
+  "contributions_year": 1963,
   "followers": 10,
   "hobby_real": "Making YouTube videos",
   "hobby_software": "Web Scraping",
   "ide": "VSCode",
-  "languages_computer": [
-    "React",
-    "Next.js",
-    "Vue.js",
-    "Node.js"
-  ],
-  "languages_programming": [
-    "JavaScript",
-    "TypeScript",
-    "Python"
-  ],
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 889689,
-  "loc_deleted": 416861,
-  "most_popular": [
+  "loc_added": 386496,
+  "loc_deleted": 166242,
+  "location": "Argentina",
+  "os_list": "Linux, Windows",
+  "pull_requests": 897,
+  "pull_requests_merged": 853,
+  "repos_contributed": 17,
+  "repos_owned": 76,
+  "role": "Full Stack Developer",
+  "stars": 3,
+  "technologies": [
     {
-      "color": "#f1e05a",
-      "name": "JavaScript",
-      "percent": 39.5
-    },
-    {
-      "color": "#41b883",
       "name": "Vue.js",
-      "percent": 39.1
+      "percent": 26.8
     },
     {
-      "color": "#61dafb",
       "name": "React",
-      "percent": 30.2
+      "percent": 20.9
     },
     {
-      "color": "#3178c6",
-      "name": "TypeScript",
-      "percent": 19.5
+      "name": "JavaScript",
+      "percent": 8.2
     },
     {
-      "color": "#8b8b8b",
-      "name": "Express",
-      "percent": 13.1
+      "name": "HTML",
+      "percent": 8.1
     },
     {
-      "color": "#ffffff",
       "name": "Next.js",
-      "percent": 10.5
+      "percent": 7.9
+    },
+    {
+      "name": "Express",
+      "percent": 7.6
+    },
+    {
+      "name": "CSS",
+      "percent": 7.3
+    },
+    {
+      "name": "Python",
+      "percent": 5.8
+    },
+    {
+      "name": "Astro",
+      "percent": 3.6
+    },
+    {
+      "name": "Other",
+      "percent": 3.8
     }
   ],
-  "os_list": "Linux, Windows",
-  "repos_contributed": 27,
-  "repos_owned": 76,
-  "stars": 3,
-  "uptime": "4 years, 0 months",
+  "uptime": "4 years, 13 days",
   "username": "AgustinGonzalez1"
 }

@@ -14,28 +14,22 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import requests
+
 from src import cache
 from src.github_api import GitHubAPI, GitHubAPIError
-from src.stats import (
-    USER_INFO_QUERY,
-    collect_commit_contributed_repos,
-    collect_contributed_repos_count,
-    collect_loc,
-    collect_owned_repos,
-    collect_total_commits,
-    collect_weighted_most_popular,
-    scan_frameworks,
-)
+from src.scan import scan_commits, summarize
+from src.stats import PROFILE_QUERY, account_age, collect_contributions, collect_repos
 from src.svg_render import render_svg
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-MOST_POPULAR_COUNT = 6
+TIMEZONE = dt.timezone(dt.timedelta(hours=-3))  # Argentina
 
 # --- Personalize this section for your own profile -------------------------
+ROLE = "Full Stack Developer"
+LOCATION = "Argentina"
 OS_LIST = "Linux, Windows"
 IDE = "VSCode"
-LANGUAGES_PROGRAMMING = ["JavaScript", "TypeScript", "Python"]
-LANGUAGES_COMPUTER = ["React", "Next.js", "Vue.js", "Node.js"]
 LANGUAGES_REAL = ["Spanish"]
 HOBBY_SOFTWARE = "Web Scraping"
 HOBBY_REAL = "Making YouTube videos"
@@ -43,97 +37,22 @@ CONTACT_EMAIL = "agus.devvv@gmail.com"
 CONTACT_LINKEDIN = "linkedin.com/in/ricardoagustingonzalez"
 CONTACT_DISCORD = "agustin.dev"
 CONTACT_PORTFOLIO = "www.vulcanis.com.ar"
+
+# Also add lockfiles, builds and copied libraries to "Lines of Code".
+COUNT_GENERATED = False
+
+# Commits whose lines shouldn't count, e.g. the "init commit" of a repo that
+# starts from a copy of another one that is already counted.
+EXCLUDED_COMMITS = {"bcfbb1d7d31e29b5fc1b70bd1440520ec2d3a3be"}
 # -----------------------------------------------------------------------------
 
 
-def _uptime_string(created_at_iso):
-    created = dt.datetime.fromisoformat(created_at_iso.replace("Z", "+00:00"))
-    now = dt.datetime.now(dt.timezone.utc)
-    days = (now - created).days
-    years, rem_days = divmod(days, 365)
-    months = rem_days // 30
-    parts = []
-    if years:
-        parts.append(f"{years} year{'s' if years != 1 else ''}")
-    parts.append(f"{months} month{'s' if months != 1 else ''}")
-    return ", ".join(parts)
-
-
-def _canonical_tech_name(name):
-    """'Vue' (language, from .vue files) and 'Vue.js' (framework, from the
-    npm dependency) refer to the same thing -- normalize so they collide
-    and don't both show up in the list."""
-    return name.lower().replace(".js", "").replace(" ", "")
-
-
-def _combine_most_popular(languages, frameworks, top_n):
-    """Languages and frameworks are both weighted by the user's LOC and
-    divided by the same total (see collect_weighted_most_popular), so their
-    percentages are on the same scale and can be compared directly. They
-    still can't just be summed though: when a language and a framework name
-    the same underlying tech (e.g. "Vue" the language, just .vue file
-    bytes, vs "Vue.js" the framework, which also counts the surrounding
-    .js/.ts code in the same repos), they're two overlapping estimates of
-    the same work, not two different things to add up -- so on a collision
-    we keep whichever one is larger, which is now a fair comparison since
-    both are on the same scale.
-    """
-    by_key = {}
-    for item in languages + frameworks:
-        key = _canonical_tech_name(item["name"])
-        if key not in by_key or item["percent"] > by_key[key]["percent"]:
-            by_key[key] = item
-
-    combined = sorted(by_key.values(), key=lambda item: item["percent"], reverse=True)
-    return combined[:top_n]
-
-
-def gather_stats(api):
-    data = api.graphql(USER_INFO_QUERY)
-    viewer = data["viewer"]
-    login = viewer["login"]
-
-    print(f"[today] Gathering stats for {login} ...")
-
-    repos = collect_owned_repos(api, login)
-    non_fork_repos = [r for r in repos if not r["isFork"]]
-    print(f"[today] {len(repos)} owned repos ({len(non_fork_repos)} non-fork)")
-
-    commit_contributed_repos = collect_commit_contributed_repos(api, login)
-    print(f"[today] {len(commit_contributed_repos)} other repos committed to")
-
-    # "Most Popular" looks at everything the user has actually put code
-    # into -- their own repos plus repos they've committed to elsewhere --
-    # not just what they own.
-    owned_names = {r["nameWithOwner"] for r in non_fork_repos}
-    combined_repos = non_fork_repos + [r for r in commit_contributed_repos if r["nameWithOwner"] not in owned_names]
-
-    stars = sum(r["stargazerCount"] for r in non_fork_repos)
-
-    commits = collect_total_commits(api, viewer["createdAt"])
-
-    loc_cache = cache.load("loc_cache.json", {})
-    loc_added, loc_deleted, loc_cache = collect_loc(api, login, combined_repos, loc_cache)
-    cache.save("loc_cache.json", loc_cache)
-
-    framework_cache = cache.load("framework_cache.json", {})
-    framework_cache = scan_frameworks(api, combined_repos, framework_cache)
-    cache.save("framework_cache.json", framework_cache)
-
-    top_languages, top_frameworks = collect_weighted_most_popular(
-        combined_repos, loc_cache, framework_cache, top_n=MOST_POPULAR_COUNT
-    )
-    most_popular = _combine_most_popular(top_languages, top_frameworks, MOST_POPULAR_COUNT)
-
-    contributed_count = collect_contributed_repos_count(api, login)
-
+def personal_info():
     return {
-        "username": login,
+        "role": ROLE,
+        "location": LOCATION,
         "os_list": OS_LIST,
-        "uptime": _uptime_string(viewer["createdAt"]),
         "ide": IDE,
-        "languages_programming": LANGUAGES_PROGRAMMING,
-        "languages_computer": LANGUAGES_COMPUTER,
         "languages_real": LANGUAGES_REAL,
         "hobby_software": HOBBY_SOFTWARE,
         "hobby_real": HOBBY_REAL,
@@ -141,42 +60,62 @@ def gather_stats(api):
         "contact_linkedin": CONTACT_LINKEDIN,
         "contact_discord": CONTACT_DISCORD,
         "contact_portfolio": CONTACT_PORTFOLIO,
-        "most_popular": most_popular,
+    }
+
+
+def gather_stats(api):
+    viewer = api.graphql(PROFILE_QUERY)["viewer"]
+    repos = collect_repos(api, viewer["id"])
+    owned = [r for r in repos if r["owner"] == viewer["login"]]
+    contributed = [r for r in repos if r["owner"] != viewer["login"] and r["count"]]
+
+    scanned = scan_commits(
+        api, viewer["id"], repos,
+        cache.load("commits_cache.json", {}),
+        lambda data: cache.save_commits("commits_cache.json", data),
+    )
+    created = dt.datetime.fromisoformat(viewer["createdAt"].replace("Z", "+00:00"))
+    contributions, contributions_year = collect_contributions(api, created, dt.datetime.now(dt.timezone.utc))
+
+    return {
+        **personal_info(),
+        **summarize(scanned, EXCLUDED_COMMITS, COUNT_GENERATED),
+        "username": viewer["login"],
+        "uptime": account_age(created.astimezone(TIMEZONE).date(), dt.datetime.now(TIMEZONE).date()),
         "repos_owned": viewer["repositories"]["totalCount"],
-        "repos_contributed": contributed_count,
-        "stars": stars,
-        "commits": commits,
+        "repos_contributed": len(contributed),
+        "pull_requests": viewer["pullRequests"]["totalCount"],
+        "pull_requests_merged": viewer["mergedPullRequests"]["totalCount"],
+        "contributions": contributions,
+        "contributions_year": contributions_year,
+        "stars": sum(r["stars"] for r in owned if not r["isFork"]),
         "followers": viewer["followers"]["totalCount"],
-        "loc_added": loc_added,
-        "loc_deleted": loc_deleted,
     }
 
 
 def mock_stats():
     return {
+        **personal_info(),
         "username": "AgustinGonzalez1",
-        "os_list": OS_LIST,
-        "uptime": "4 years, 3 months programming",
-        "ide": IDE,
-        "languages_programming": LANGUAGES_PROGRAMMING,
-        "languages_computer": LANGUAGES_COMPUTER,
-        "languages_real": LANGUAGES_REAL,
-        "hobby_software": HOBBY_SOFTWARE,
-        "hobby_real": HOBBY_REAL,
-        "contact_email": CONTACT_EMAIL,
-        "contact_linkedin": CONTACT_LINKEDIN,
-        "contact_discord": CONTACT_DISCORD,
-        "contact_portfolio": CONTACT_PORTFOLIO,
-        "most_popular": [
-            {"name": "TypeScript", "percent": 41.2, "color": "#3178c6"},
-            {"name": "React", "percent": 33.3, "color": "#61dafb"},
-            {"name": "Python", "percent": 27.8, "color": "#3572A5"},
-            {"name": "JavaScript", "percent": 18.5, "color": "#f1e05a"},
-            {"name": "Next.js", "percent": 14.2, "color": "#ffffff"},
-            {"name": "CSS", "percent": 9.6, "color": "#563d7c"},
+        "uptime": "4 years, 3 months, 12 days",
+        "technologies": [
+            {"name": "React", "percent": 26.3},
+            {"name": "Vue.js", "percent": 20.8},
+            {"name": "TypeScript", "percent": 14.2},
+            {"name": "JavaScript", "percent": 12.0},
+            {"name": "Next.js", "percent": 8.5},
+            {"name": "Python", "percent": 6.1},
+            {"name": "CSS", "percent": 5.2},
+            {"name": "Express", "percent": 3.4},
+            {"name": "HTML", "percent": 2.1},
+            {"name": "Other", "percent": 1.4},
         ],
         "repos_owned": 42,
         "repos_contributed": 17,
+        "pull_requests": 310,
+        "pull_requests_merged": 287,
+        "contributions": 4980,
+        "contributions_year": 1210,
         "stars": 128,
         "commits": 3541,
         "followers": 96,
@@ -212,7 +151,7 @@ def main():
             sys.exit(1)
         try:
             stats = gather_stats(api)
-        except GitHubAPIError as exc:
+        except (GitHubAPIError, requests.RequestException) as exc:
             print(f"[today] ERROR: {exc}", file=sys.stderr)
             sys.exit(1)
 
@@ -223,7 +162,8 @@ def main():
     changed |= write_if_changed(os.path.join(ROOT, "dark_mode.svg"), dark_svg)
     changed |= write_if_changed(os.path.join(ROOT, "light_mode.svg"), light_svg)
 
-    cache.save("last_stats.json", stats)
+    if not args.mock:
+        cache.save("last_stats.json", stats)
 
     if not changed:
         print("[today] No changes detected, nothing new to commit.")
