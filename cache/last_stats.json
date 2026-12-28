@@ -1,11 +1,11 @@
 {
-  "commits": 3640,
+  "commits": 3641,
   "contact_discord": "agustin.dev",
   "contact_email": "agus.devvv@gmail.com",
   "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
   "contact_portfolio": "www.vulcanis.com.ar",
-  "contributions": 5601,
-  "contributions_year": 1963,
+  "contributions": 5602,
+  "contributions_year": 1964,
   "followers": 10,
   "hobby_real": "Making YouTube videos",
   "hobby_software": "Web Scraping",
@@ -13,8 +13,8 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 386496,
-  "loc_deleted": 166242,
+  "loc_added": 391399,
+  "loc_deleted": 168307,
   "location": "Argentina",
   "os_list": "Linux, Windows",
   "pull_requests": 897,
@@ -26,7 +26,7 @@
   "technologies": [
     {
       "name": "Vue.js",
-      "percent": 26.8
+      "percent": 26.7
     },
     {
       "name": "React",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Python",
-      "percent": 5.8
+      "percent": 6.0
     },
     {
       "name": "Astro",
@@ -62,7 +62,7 @@
     },
     {
       "name": "Other",
-      "percent": 3.8
+      "percent": 3.7
     }
   ],
   "uptime": "4 years, 13 days",
