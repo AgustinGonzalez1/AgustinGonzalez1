@@ -1,7 +1,7 @@
-<svg width="283" height="64" viewBox="0 0 283 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LinkedIn">
+<svg width="283.33" height="62" viewBox="0 0 283.33 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LinkedIn">
   <style>text{font-family:-apple-system,'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}.m{font-family:'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-  <rect x="3.500" y="4.500" width="276" height="55" rx="12" fill="#0c0d18" stroke="#bd93f9" stroke-opacity=".55" />
-  <text x="20" y="27" fill="#bd93f9" font-size="12" font-weight="700" class="m">LINKEDIN</text>
-  <text x="20" y="46" fill="#f5f3ff" font-size="14" font-weight="500">in/ricardoagustingonzalez</text>
-  <path d="M251 37l10 -10m-8 0h8v8" fill="none" stroke="#bd93f9" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="5.83" y="5.500" width="271.67" height="55" rx="12" fill="#0c0d18" stroke="#bd93f9" stroke-opacity=".55" />
+  <text x="23.33" y="28" fill="#bd93f9" font-size="12" font-weight="700" class="m">LINKEDIN</text>
+  <text x="23.33" y="47" fill="#f5f3ff" font-size="14" font-weight="500">in/ricardoagustingonzalez</text>
+  <path d="M250 38l10 -10m-8 0h8v8" fill="none" stroke="#bd93f9" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

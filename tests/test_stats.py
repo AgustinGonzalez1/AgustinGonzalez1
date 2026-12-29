@@ -105,7 +105,7 @@ class Card(unittest.TestCase):
             self.assertIn(contact + '"', readme)
         for name, (label, value) in today.BUTTONS.items():
             self.assertIn(f"/buttons/{name}_dark.svg", readme)
-            xml.dom.minidom.parseString(today.render_button(label, value, "light"))
+            xml.dom.minidom.parseString(today.render_button(label, value, 2, "light"))
 
     def test_svgs_are_valid_and_deterministic(self):
         for mode in ("dark", "light"):

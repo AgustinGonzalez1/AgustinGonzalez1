@@ -35,7 +35,12 @@ LEFT, LEFT_END = 32, 276
 RIGHT, RIGHT_END = 312, 818
 RADAR_X, RADAR_Y = 154, 162
 
-BUTTON_WIDTH, BUTTON_HEIGHT = 283, 64
+# The row of buttons is as wide as the card. Each image is an equal slice of
+# that row (README.md shows them at 33.33%), and the button sits at a different
+# offset in each slice: first and last touch the card's edges, gaps are equal.
+BUTTONS_PER_ROW, BUTTON_GAP, BUTTON_HEIGHT = 3, 16, 62
+BUTTON_SLICE = WIDTH / BUTTONS_PER_ROW
+BUTTON_WIDTH = (WIDTH - (BUTTONS_PER_ROW - 1) * BUTTON_GAP) / BUTTONS_PER_ROW
 
 
 def _num(value):
@@ -257,14 +262,17 @@ xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="card-title">
 """
 
 
-def render_button(label, value, mode="dark"):
+def render_button(label, value, position, mode="dark"):
+    """`position` is the place in the row, starting at 0."""
     theme = THEMES[mode]
-    return f"""<svg width="{BUTTON_WIDTH}" height="{BUTTON_HEIGHT}" viewBox="0 0 {BUTTON_WIDTH} {BUTTON_HEIGHT}" \
+    x = position * (BUTTON_WIDTH + BUTTON_GAP - BUTTON_SLICE)
+    end = x + BUTTON_WIDTH
+    return f"""<svg width="{_num(BUTTON_SLICE)}" height="{BUTTON_HEIGHT}" viewBox="0 0 {_num(BUTTON_SLICE)} {BUTTON_HEIGHT}" \
 xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(label)}">
   {_style()}
-  <rect x="3.500" y="4.500" width="{BUTTON_WIDTH - 7}" height="{BUTTON_HEIGHT - 9}" rx="12" fill="{theme['bg']}" stroke="{theme['accent']}" stroke-opacity=".55" />
-  {_text(20, 27, label.upper(), theme['accent'], 12, 700, mono=True)}
-  {_text(20, 46, value, theme['text'], 14, 500)}
-  <path d="M251 37l10 -10m-8 0h8v8" fill="none" stroke="{theme['accent']}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="{_num(x + .5)}" y="5.500" width="{_num(BUTTON_WIDTH - 1)}" height="{BUTTON_HEIGHT - 7}" rx="12" fill="{theme['bg']}" stroke="{theme['accent']}" stroke-opacity=".55" />
+  {_text(x + 18, 28, label.upper(), theme['accent'], 12, 700, mono=True)}
+  {_text(x + 18, 47, value, theme['text'], 14, 500)}
+  <path d="M{_num(end - 28)} 38l10 -10m-8 0h8v8" fill="none" stroke="{theme['accent']}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 """

@@ -168,10 +168,10 @@ def main():
     changed |= write_if_changed(os.path.join(ROOT, "light_mode.svg"), light_svg)
 
     os.makedirs(os.path.join(ROOT, "buttons"), exist_ok=True)
-    for name, (label, value) in BUTTONS.items():
+    for position, (name, (label, value)) in enumerate(BUTTONS.items()):
         for mode in ("dark", "light"):
             path = os.path.join(ROOT, "buttons", f"{name}_{mode}.svg")
-            changed |= write_if_changed(path, render_button(label, value, mode))
+            changed |= write_if_changed(path, render_button(label, value, position, mode))
 
     if not args.mock:
         cache.save("last_stats.json", stats)
