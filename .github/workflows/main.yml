@@ -44,7 +44,7 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          git add -A dark_mode.svg light_mode.svg cache/
+          git add -A dark_mode.svg light_mode.svg buttons/ cache/
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

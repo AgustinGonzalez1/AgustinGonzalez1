@@ -1,9 +1,6 @@
 {
   "commits": 3641,
   "contact_discord": "agustin.dev",
-  "contact_email": "agus.devvv@gmail.com",
-  "contact_linkedin": "linkedin.com/in/ricardoagustingonzalez",
-  "contact_portfolio": "www.vulcanis.com.ar",
   "contributions": 5602,
   "contributions_year": 1964,
   "followers": 10,
@@ -13,8 +10,8 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 391399,
-  "loc_deleted": 168307,
+  "loc_added": 387182,
+  "loc_deleted": 167121,
   "location": "Argentina",
   "os_list": "Linux, Windows",
   "pull_requests": 897,

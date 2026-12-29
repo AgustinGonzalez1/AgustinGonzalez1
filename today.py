@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dark_mode.svg / light_mode.svg: a neofetch-style GitHub stats card.
+"""Generate the GitHub stats card (dark_mode.svg / light_mode.svg) and buttons/.
 
 Usage:
     ACCESS_TOKEN=ghp_xxx python today.py
@@ -20,7 +20,7 @@ from src import cache
 from src.github_api import GitHubAPI, GitHubAPIError
 from src.scan import scan_commits, summarize
 from src.stats import PROFILE_QUERY, account_age, collect_contributions, collect_repos
-from src.svg_render import render_svg
+from src.svg_render import render_button, render_svg
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TIMEZONE = dt.timezone(dt.timedelta(hours=-3))  # Argentina
@@ -47,6 +47,14 @@ EXCLUDED_COMMITS = {"bcfbb1d7d31e29b5fc1b70bd1440520ec2d3a3be"}
 # -----------------------------------------------------------------------------
 
 
+# File name -> (title, text). README.md links each one to its address.
+BUTTONS = {
+    "portfolio": ("Portfolio", CONTACT_PORTFOLIO),
+    "linkedin": ("LinkedIn", CONTACT_LINKEDIN.replace("linkedin.com/", "")),
+    "email": ("Email", CONTACT_EMAIL),
+}
+
+
 def personal_info():
     return {
         "role": ROLE,
@@ -56,10 +64,7 @@ def personal_info():
         "languages_real": LANGUAGES_REAL,
         "hobby_software": HOBBY_SOFTWARE,
         "hobby_real": HOBBY_REAL,
-        "contact_email": CONTACT_EMAIL,
-        "contact_linkedin": CONTACT_LINKEDIN,
         "contact_discord": CONTACT_DISCORD,
-        "contact_portfolio": CONTACT_PORTFOLIO,
     }
 
 
@@ -161,6 +166,12 @@ def main():
     changed = False
     changed |= write_if_changed(os.path.join(ROOT, "dark_mode.svg"), dark_svg)
     changed |= write_if_changed(os.path.join(ROOT, "light_mode.svg"), light_svg)
+
+    os.makedirs(os.path.join(ROOT, "buttons"), exist_ok=True)
+    for name, (label, value) in BUTTONS.items():
+        for mode in ("dark", "light"):
+            path = os.path.join(ROOT, "buttons", f"{name}_{mode}.svg")
+            changed |= write_if_changed(path, render_button(label, value, mode))
 
     if not args.mock:
         cache.save("last_stats.json", stats)

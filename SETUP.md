@@ -75,8 +75,8 @@ python3 today.py
 If you're logged in with the GitHub CLI you can skip the token:
 `ACCESS_TOKEN=$(gh auth token) python3 today.py`.
 
-This writes `dark_mode.svg`, `light_mode.svg`, `cache/commits_cache.json` and
-`cache/last_stats.json`. Open the SVGs in a browser to check the layout:
+This writes `dark_mode.svg`, `light_mode.svg`, `buttons/`,
+`cache/commits_cache.json` and `cache/last_stats.json`. Open the SVGs in a browser to check the layout:
 
 ```bash
 xdg-open dark_mode.svg
@@ -113,6 +113,12 @@ rules in `src/classify.py`, bump `CACHE_VERSION` in `src/scan.py`: the next
 run reads everything again (one API request per commit, several minutes).
 The cache identifies repos by GitHub's opaque id, never by name, because this
 repo is public.
+
+### Contact buttons
+
+Links inside an SVG don't work in a README, so the contacts are separate
+images in `buttons/`. If you change a contact in `today.py`, change its link
+in `README.md` too (a test checks they match).
 
 ## 5. Push to GitHub
 

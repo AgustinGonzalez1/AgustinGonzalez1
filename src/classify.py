@@ -23,6 +23,7 @@ _IGNORED = re.compile(
     r"venv|\.venv|env|site-packages|__pycache__|\.wwebjs_[^/]*)/"
     r"|\.min\.(js|css)$|\.bundle\.(js|css)$|[.-][0-9a-f]{8,}\.(js|css)$|\.d\.ts$"
     r"|(^|/)(sw|workbox-[^/]*)\.js$"
+    r"|(^|/)cache/[^/]+\.json$|(^|/)(dark|light)_mode\.svg$"  # what this project generates
     # Libraries pasted into the repo by hand.
     r"|(^|/)(primeicons|bootstrap|jquery|swiper|normalize|animate|aos|sweetalert2?|toastify|font-?awesome|all)"
     r"([.-][^/]*)?\.(js|css)$",

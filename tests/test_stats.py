@@ -18,6 +18,7 @@ class Classify(unittest.TestCase):
         for path in ("package-lock.json", "yarn.lock", "app/dist/a.js", "node_modules/x/i.js", "a.min.js", "README.md"):
             self.assertIn(language_of(path), (GENERATED, TEXT), path)
         self.assertEqual(language_of("package-lock.json"), GENERATED)
+        self.assertEqual(language_of("cache/commits_cache.json"), GENERATED)
         self.assertEqual(language_of("clases/clase1.mdx"), TEXT)
         self.assertEqual(language_of("src/builder.tsx"), "TypeScript")
 
@@ -96,6 +97,15 @@ class Card(unittest.TestCase):
         self.assertEqual(age((2022, 12, 15), (2026, 12, 28)), "4 years, 13 days")
         self.assertEqual(age((2022, 12, 15), (2026, 12, 14)), "3 years, 11 months, 29 days")
         self.assertEqual(age((2024, 1, 31), (2024, 3, 1)), "1 month, 1 day")
+
+    def test_readme_links_to_every_contact(self):
+        with open(os.path.join(today.ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        for contact in (today.CONTACT_PORTFOLIO, today.CONTACT_LINKEDIN, "mailto:" + today.CONTACT_EMAIL):
+            self.assertIn(contact + '"', readme)
+        for name, (label, value) in today.BUTTONS.items():
+            self.assertIn(f"/buttons/{name}_dark.svg", readme)
+            xml.dom.minidom.parseString(today.render_button(label, value, "light"))
 
     def test_svgs_are_valid_and_deterministic(self):
         for mode in ("dark", "light"):

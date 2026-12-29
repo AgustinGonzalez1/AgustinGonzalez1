@@ -1,8 +1,9 @@
-"""Draws the neofetch-style stats card as a hand-written SVG.
+"""Draws the profile card and the contact buttons as hand-written SVGs.
 
-Left: a box with the pixel "V" (Vulcanis), the technologies ranking.
-Right: "label ..... value" lines grouped into sections, with every value flush
-against the right edge.
+Card: the faceted "V" (Vulcanis) inside a radar with the personal info on the
+left; GitHub numbers and the technologies ranking in tiles on the right.
+Buttons: one small SVG each, because links inside an image don't work in a
+README. README.md wraps every button in its own link.
 
 Output only depends on the stats (no timestamps or randomness), so equal stats
 give byte-identical files and the GitHub Action has nothing to commit.
@@ -11,248 +12,259 @@ from xml.sax.saxutils import escape
 
 from .classify import COLORS
 
-FONT = "'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace"
+SANS = "-apple-system,'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
+MONO = "'Cascadia Code','Fira Code',Consolas,'Liberation Mono',Menlo,monospace"
 
 THEMES = {
     "dark": {
-        "bg": "#282a36", "panel": "#21222c", "border": "#6272a4", "user": "#50fa7b",
-        "label": "#8be9fd", "value": "#f8f8f2", "dots": "#56628f", "dim": "#a4aed0",
-        "section": "#ff79c6", "add": "#50fa7b", "del": "#ff6e6e", "mono": "#f8f8f2",
-        "logo_from": "#d6bcff", "logo_to": "#9a6cf0", "logo_shadow": "#4b3b70",
+        "bg": "#0c0d18", "tile": "#141626", "border": "#2b2f4a", "track": "#262a42", "dots": "#1d2036",
+        "text": "#f5f3ff", "dim": "#a3a8c6", "accent": "#bd93f9", "glow": "#7c3aed", "glow_opacity": ".42",
+        "add": "#4ade80", "del": "#ff7b86", "mono": "#f1f0fa",
+        "facets": ("#e2ccff", "#bd93f9", "#8b5cf6", "#6d28d9"), "tip": "#ff79c6",
     },
     "light": {
-        "bg": "#fdf6e3", "panel": "#f7eed6", "border": "#d3c9ae", "user": "#1a7f37",
-        "label": "#0860ca", "value": "#24292f", "dots": "#bdb596", "dim": "#656049",
-        "section": "#bf2c6b", "add": "#1a7f37", "del": "#cf222e", "mono": "#24292f",
-        "logo_from": "#a97bf5", "logo_to": "#6f3fd0", "logo_shadow": "#d5c3ee",
+        "bg": "#fbfaff", "tile": "#ffffff", "border": "#ddd6ee", "track": "#e9e4f5", "dots": "#ebe6f6",
+        "text": "#1f1b33", "dim": "#625c7d", "accent": "#7440d4", "glow": "#a78bfa", "glow_opacity": ".38",
+        "add": "#15803d", "del": "#c8303f", "mono": "#24292f",
+        "facets": ("#c9a8fb", "#a373f2", "#7c4be0", "#5521b5"), "tip": "#e0559f",
     },
 }
 
-FONT_SIZE = 12
-CHAR = FONT_SIZE * 0.6
-SMALL_SIZE = 11
-SMALL_CHAR = SMALL_SIZE * 0.6
-TITLE_SIZE = 14
-TITLE_CHAR = TITLE_SIZE * 0.6
-LINE = 18
-SPACER = 9
+WIDTH, HEIGHT = 850, 486
+LEFT, LEFT_END = 32, 276
+RIGHT, RIGHT_END = 312, 818
+RADAR_X, RADAR_Y = 154, 162
 
-MARGIN = 24
-BOX_WIDTH = 184
-BOX_PAD = 16
-INFO_X = MARGIN + BOX_WIDTH + 24
-RIGHT = round(INFO_X + 59 * CHAR, 2)  # whole characters, so dots fit exactly
-WIDTH = round(RIGHT + MARGIN)
-# Left column carries the long values ("76 {Contributed: 18}"), right one short numbers.
-COL1_END = INFO_X + 34 * CHAR
-COL2_X = COL1_END + 3 * CHAR
-
-PIXEL_W, PIXEL_H = 6, 9
-LOGO_ROWS, LOGO_COLS, LOGO_STROKE = 11, 23, 4
+BUTTON_WIDTH, BUTTON_HEIGHT = 283, 64
 
 
 def _num(value):
     return f"{value:.2f}".rstrip("0").rstrip(".")
 
 
-def _text(x, y, content, fill, char=CHAR, cls="", end=False, fixed=True):
-    """`textLength` pins the width, so columns line up with whichever of the
-    fallback fonts the visitor has installed."""
-    content = str(content)
-    attrs = f' class="{cls}"' if cls else ""
-    attrs += ' text-anchor="end"' if end else ""
-    attrs += f' textLength="{_num(len(content) * char)}"' if fixed and len(content) > 1 else ""
-    return f'<text x="{_num(x)}" y="{_num(y)}" fill="{fill}"{attrs}>{escape(content)}</text>'
-
-
-class _Info:
-    """Right column. Every row fades in slightly after the previous one."""
-
-    def __init__(self, theme):
-        self.t = theme
-        self.y = 40
-        self.parts = []
-        self.rows = 0
-
-    def _row(self, *elements):
-        self.parts.append(
-            f'<g class="in" style="animation-delay:{_num(self.rows * 0.04)}s">{"".join(elements)}</g>'
-        )
-        self.rows += 1
-        self.y += LINE
-
-    def _rule(self, x):
-        y = self.y - 4
-        return f'<path d="M{_num(x)} {_num(y)}H{RIGHT}" stroke="{self.t["dots"]}" stroke-dasharray="2 2" />'
-
-    def _field(self, x, end, label, value):
-        label_end = x + len(label) * CHAR
-        dots = int((end - len(value) * CHAR - label_end) / CHAR - 2 + 1e-3)
-        # Dots are laid out from the value backwards, so they share one grid.
-        dots_x = end - (len(value) + 1 + dots) * CHAR
-        return "".join([
-            _text(x, self.y, label, self.t["label"]),
-            _text(dots_x, self.y, "." * dots, self.t["dots"]) if dots > 0 else "",
-            _text(end, self.y, value, self.t["value"], end=True),
-        ])
-
-    def header(self, user):
-        x = INFO_X
-        elements = []
-        for word, color in ((user, "user"), ("@", "value"), ("github", "user")):
-            elements.append(_text(x, self.y, word, self.t[color], TITLE_CHAR, "title"))
-            x += len(word) * TITLE_CHAR
-        elements.append(
-            f'<rect class="cursor" x="{_num(x + 4)}" y="{self.y - 11}" width="8" height="14" fill="{self.t["user"]}" />'
-        )
-        elements.append(self._rule(x + 20))
-        self._row(*elements)
-
-    def section(self, title):
-        self.y += SPACER
-        self._row(
-            _text(INFO_X, self.y, title, self.t["section"], cls="bold"),
-            self._rule(INFO_X + len(title) * CHAR + 9),
-        )
-
-    def field(self, label, value):
-        self._row(self._field(INFO_X, RIGHT, label, value))
-
-    def pair(self, label1, value1, label2, value2):
-        self._row(
-            self._field(INFO_X, COL1_END, label1, value1),
-            self._field(COL2_X, RIGHT, label2, value2),
-        )
-
-    def lines_of_code(self, added, deleted):
-        plus, minus = f"{added:,}++", f"{deleted:,}--"
-        self._row(
-            self._field(INFO_X, COL1_END, "Lines of Code", f"{added - deleted:,}"),
-            _text(RIGHT - (len(minus) + 1) * CHAR, self.y, plus, self.t["add"], end=True),
-            _text(RIGHT, self.y, minus, self.t["del"], end=True),
-        )
-
-
-def _info_column(stats, theme):
-    info = _Info(theme)
-    info.header(stats["username"])
-    info.field("Role", stats["role"])
-    info.field("Location", stats["location"])
-    info.field("OS", stats["os_list"])
-    info.field("Uptime", stats["uptime"])
-    info.field("IDE", stats["ide"])
-    info.field("Languages", ", ".join(stats["languages_real"]))
-    info.section("Hobbies")
-    info.field("Hobbies.Software", stats["hobby_software"])
-    info.field("Hobbies.Real", stats["hobby_real"])
-    info.section("Contact")
-    info.field("Email", stats["contact_email"])
-    info.field("LinkedIn", stats["contact_linkedin"])
-    info.field("Discord", stats["contact_discord"])
-    info.field("Portfolio", stats["contact_portfolio"])
-    info.section("GitHub Stats")
-    repos = f"{stats['repos_owned']:,} {{Contributed: {stats['repos_contributed']:,}}}"
-    info.pair("Repos", repos, "Stars", f"{stats['stars']:,}")
-    info.pair("Commits", f"{stats['commits']:,}", "Followers", f"{stats['followers']:,}")
-    info.pair("Pull Requests", f"{stats['pull_requests']:,}", "Merged", f"{stats['pull_requests_merged']:,}")
-    info.pair("Contributions", f"{stats['contributions']:,}", "Past year", f"{stats['contributions_year']:,}")
-    info.lines_of_code(stats["loc_added"], stats["loc_deleted"])
-    return info
-
-
-def _logo(center_x, y, theme):
-    """Pixel 'V': one path, drawn twice (offset shadow + gradient face)."""
-    path = []
-    for row in range(LOGO_ROWS):
-        left, right = row, LOGO_COLS - LOGO_STROKE - row
-        spans = [(left, LOGO_STROKE), (right, LOGO_STROKE)] if right > left + LOGO_STROKE else [
-            (min(left, right), abs(right - left) + LOGO_STROKE)
-        ]
-        for col, size in spans:
-            path.append(f"M{col * PIXEL_W} {row * PIXEL_H}h{size * PIXEL_W}v{PIXEL_H}h-{size * PIXEL_W}z")
-    x = center_x - LOGO_COLS * PIXEL_W / 2
-    d = "".join(path)
+def _text(x, y, content, fill, size=13, weight=400, anchor="start", mono=False):
+    attrs = ' class="m"' if mono else ""
+    attrs += f' text-anchor="{anchor}"' if anchor != "start" else ""
     return (
-        f'<g transform="translate({_num(x)} {_num(y)})">'
-        f'<path d="{d}" transform="translate(5 5)" fill="{theme["logo_shadow"]}" />'
-        f'<path d="{d}" fill="url(#logo)" /></g>'
+        f'<text x="{_num(x)}" y="{_num(y)}" fill="{fill}" font-size="{size}" '
+        f'font-weight="{weight}"{attrs}>{escape(str(content))}</text>'
     )
 
 
-def _left_box(stats, theme, top, bottom):
-    x, end = MARGIN + BOX_PAD, MARGIN + BOX_WIDTH - BOX_PAD
-    technologies = stats["technologies"]
+def _tile(theme, x, y, width, height, *content):
+    return (
+        f'<rect x="{_num(x + .5)}" y="{y + .5}" width="{_num(width - 1)}" height="{height - 1}" rx="10" '
+        f'fill="{theme["tile"]}" stroke="{theme["border"]}" />' + "".join(content)
+    )
+
+
+def _logo(theme, x, y, width, height):
+    """The faceted V, drawn on a 100x100 grid."""
+    facets = (
+        ((0, 0), (16, 0), (50, 74), (50, 88), (41, 88)),
+        ((16, 0), (32, 0), (50, 44), (50, 74)),
+        ((68, 0), (84, 0), (50, 74), (50, 44)),
+        ((84, 0), (100, 0), (59, 88), (50, 88), (50, 74)),
+    )
+    shapes = list(zip(facets, theme["facets"])) + [(((50, 74), (59, 88), (50, 100), (41, 88)), theme["tip"])]
+    return "".join(
+        '<polygon points="{}" fill="{}" />'.format(
+            " ".join(f"{_num(x + px * width / 100)},{_num(y + py * height / 100)}" for px, py in points), color
+        )
+        for points, color in shapes
+    )
+
+
+def _identity(stats, theme):
+    cx, cy = RADAR_X, RADAR_Y
+    ticks = "".join(
+        f'<path d="M{cx} {cy - 90}v14" transform="rotate({angle} {cx} {cy})" stroke="{theme["accent"]}" />'
+        for angle in (0, 90, 180, 270)
+    )
+    parts = [
+        f'<circle cx="{cx}" cy="{cy}" r="120" fill="url(#glow)" />',
+        f'<circle class="spin" cx="{cx}" cy="{cy}" r="78" fill="none" stroke="{theme["accent"]}" '
+        f'stroke-opacity=".7" stroke-dasharray="6 5" />',
+        f'<circle class="spin back" cx="{cx}" cy="{cy}" r="64" fill="none" stroke="{theme["accent"]}" '
+        f'stroke-opacity=".55" stroke-width="1.5" pathLength="100" stroke-dasharray="14 6 3 10" />',
+        ticks,
+        _logo(theme, cx - 43, cy - 40, 86, 90),
+        _text(cx, 276, stats["username"], theme["text"], 20, 700, "middle"),
+        _text(cx, 297, stats["role"], theme["accent"], 14, 600, "middle"),
+        f'<path d="M{LEFT} 313.500H{LEFT_END}" stroke="{theme["border"]}" />',
+    ]
+    rows = [
+        ("OS", stats["os_list"]),
+        ("IDE", stats["ide"]),
+        ("Languages", ", ".join(stats["languages_real"])),
+        ("Discord", stats["contact_discord"]),
+        ("Hobbies", stats["hobby_software"]),
+        ("", stats["hobby_real"]),
+    ]
+    for i, (label, value) in enumerate(rows):
+        y = 339 + i * 22.4
+        parts.append(_text(LEFT, y, label, theme["dim"]) if label else "")
+        parts.append(_text(LEFT_END, y, value, theme["text"], 13, 600, "end"))
+    return parts
+
+
+def _numbers(stats, theme):
+    gap = 10
+    width = (RIGHT_END - RIGHT - 3 * gap) / 4
+    parts = []
+
+    def label(x, y, content):
+        return _text(x, y, content.upper(), theme["dim"], 12, 600, mono=True)
+
+    counters = [
+        ("Commits", stats["commits"], f"{stats['repos_owned']:,} repos"),
+        ("Contributions", stats["contributions"], f"{stats['contributions_year']:,} past year"),
+        ("Pull requests", stats["pull_requests"], "opened"),
+    ]
+    for i, (title, number, note) in enumerate(counters):
+        x = RIGHT + i * (width + gap)
+        parts.append(_tile(
+            theme, x, 74, width, 88,
+            label(x + 12, 96, title),
+            _text(x + 12, 126, f"{number:,}", theme["text"], 25, 700),
+            _text(x + 12, 148, note, theme["accent"], 12.5, 500),
+        ))
+
+    x = RIGHT + 3 * (width + gap)
+    community = []
+    for i, (number, note) in enumerate((
+        (stats["repos_contributed"], "contributed"), (stats["stars"], "stars"), (stats["followers"], "followers"),
+    )):
+        y = 99 + i * 23
+        community.append(_text(x + 36, y, f"{number:,}", theme["accent"], 14, 700, "end"))
+        community.append(_text(x + 42, y, note, theme["text"], 12.5))
+    parts.append(_tile(theme, x, 74, width, 88, *community))
+
+    # Lines of code: the bar splits added vs deleted.
+    added, deleted = stats["loc_added"], stats["loc_deleted"]
+    code_width = 2.6 * width + 2 * gap
+    bar_x, bar_width = RIGHT + 14, code_width - 28
+    split = bar_width * added / ((added + deleted) or 1)
+    parts.append(_tile(
+        theme, RIGHT, 172, code_width, 104,
+        label(bar_x, 195, "Lines of code"),
+        _text(bar_x, 226, f"{added - deleted:,}", theme["text"], 27, 700),
+        f'<clipPath id="loc"><rect x="{bar_x}" y="236" width="{_num(bar_width)}" height="7" rx="3.5" /></clipPath>'
+        f'<g clip-path="url(#loc)"><rect x="{bar_x}" y="236" width="{_num(bar_width)}" height="7" fill="{theme["del"]}" />'
+        f'<rect x="{bar_x}" y="236" width="{_num(split)}" height="7" fill="{theme["add"]}" /></g>',
+        _text(bar_x, 263, f"+{added:,} added", theme["add"], 12.5, 600),
+        _text(bar_x + bar_width, 263, f"−{deleted:,} deleted", theme["del"], 12.5, 600, "end"),
+    ))
+
+    # Merged pull requests ring.
+    x = RIGHT + code_width + gap
+    merged = stats["pull_requests_merged"]
+    percent = round(merged * 100 / (stats["pull_requests"] or 1))
+    cx, cy = x + 48, 224
+    ring = f'cx="{_num(cx)}" cy="{cy}" r="31" fill="none" stroke-width="7"'
+    parts.append(_tile(
+        theme, x, 172, RIGHT_END - x, 104,
+        f'<circle {ring} stroke="{theme["track"]}" />',
+        f'<circle class="ring" {ring} stroke="{theme["accent"]}" stroke-linecap="round" pathLength="100" '
+        f'stroke-dasharray="{percent} 100" transform="rotate(-90 {_num(cx)} {cy})" />' if percent else "",
+        _text(cx, cy + 5, f"{percent}%", theme["text"], 14, 700, "middle"),
+        _text(x + 94, 222, f"{merged:,}", theme["add"], 22, 700),
+        _text(x + 94, 242, "merged", theme["dim"], 13),
+    ))
+    return parts
+
+
+def _technologies(stats, theme):
+    items = stats["technologies"]
 
     def color(name):
         value = COLORS.get(name, COLORS["Other"])
         return theme["mono"] if value == "mono" else value
 
-    def legend(y, item):
-        return (
-            f'<rect x="{x}" y="{_num(y - 8)}" width="8" height="8" rx="2" fill="{color(item["name"])}" />'
-            + _text(x + 15, y, item["name"], theme["value"], SMALL_CHAR, "small")
-            + _text(end, y, f'{item["percent"]:.1f}%', theme["dim"], SMALL_CHAR, "small", end=True)
-        )
-
-    logo_h = LOGO_ROWS * PIXEL_H + 5
-    row = 18
-    list_h = 12 + 24 + row * len(technologies) - 8
-    gap = max(10, (bottom - top - logo_h - list_h) / 3)
-
-    parts = [
-        f'<rect x="{MARGIN}" y="{top}" width="{BOX_WIDTH}" height="{_num(bottom - top)}" rx="8" '
-        f'fill="{theme["panel"]}" stroke="{theme["border"]}" />'
-    ]
-    y = top + gap
-    parts.append(_logo(MARGIN + BOX_WIDTH / 2 - 2, y, theme))
-
-    y += logo_h + gap + 10
-    parts.append(_text(x, y, "Technologies", theme["section"], cls="bold"))
-    y += 10
-    parts.append(f'<clipPath id="bar"><rect x="{x}" y="{_num(y)}" width="{end - x}" height="7" rx="3.5" /></clipPath>')
-    segments, segment_x = [], float(x)
-    for item in technologies:
-        width = (end - x) * item["percent"] / 100
-        segments.append(
-            f'<rect x="{_num(segment_x)}" y="{_num(y)}" width="{_num(width)}" height="7" fill="{color(item["name"])}" />'
-        )
-        segment_x += width
-    parts.append(f'<g clip-path="url(#bar)"><g class="bar">{"".join(segments)}</g></g>')
-    y += 24
-    for item in technologies:
-        parts.append(legend(y, item))
-        y += row
+    total_width = RIGHT_END - RIGHT
+    parts = [_text(RIGHT, 304, "TECHNOLOGIES", theme["accent"], 13, 700, mono=True)]
+    bars, x = [], float(RIGHT)
+    for item in items:
+        width = total_width * item["percent"] / 100
+        bars.append(f'<rect x="{_num(x)}" y="315" width="{_num(width)}" height="12" fill="{color(item["name"])}" />')
+        x += width
+    parts.append(
+        f'<clipPath id="bar"><rect x="{RIGHT}" y="315" width="{total_width}" height="12" rx="6" /></clipPath>'
+        f'<g clip-path="url(#bar)"><g class="grow">{"".join(bars)}</g></g>'
+    )
+    gap = 8
+    width = (total_width - 4 * gap) / 5
+    for i, item in enumerate(items):
+        x, y = RIGHT + (i % 5) * (width + gap), 341 + (i // 5) * 58
+        parts.append(_tile(
+            theme, x, y, width, 50,
+            f'<circle cx="{_num(x + 14)}" cy="{y + 17}" r="4" fill="{color(item["name"])}" />',
+            _text(x + 24, y + 21.5, item["name"], theme["text"], 12.5, 600),
+            _text(x + 24, y + 39, f'{item["percent"]:.1f}%', theme["dim"], 13, 600),
+        ))
     return parts
+
+
+def _style(extra=""):
+    return (
+        f"<style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}{extra}"
+        "@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>"
+    )
 
 
 def render_svg(stats, mode="dark"):
     theme = THEMES[mode]
-    info = _info_column(stats, theme)
-    bottom = info.y - LINE + 8
-    height = bottom + 20
-    body = "\n  ".join(_left_box(stats, theme, 24, bottom) + info.parts)
+    corner = f'<path d="M12 28V12H28" fill="none" stroke="{theme["accent"]}" stroke-opacity=".8" stroke-width="1.5" />'
+    corners = "".join(
+        f'<g transform="translate({x} {y}) scale({sx} {sy})">{corner}</g>'
+        for x, y, sx, sy in ((0, 0, 1, 1), (WIDTH, 0, -1, 1), (0, HEIGHT, 1, -1), (WIDTH, HEIGHT, -1, -1))
+    )
+    rail = f'<path d="M294.500 78V449" stroke="{theme["border"]}" />' + "".join(
+        f'<circle cx="294.500" cy="{y}" r="3.500" fill="{theme["accent"]}" />' for y in (78, 172, 300, 449)
+    )
+    header = "".join([
+        f'<circle class="pulse" cx="{LEFT + 4}" cy="37.500" r="4" fill="{theme["add"]}" />',
+        _text(LEFT + 16, 42, stats["location"].upper(), theme["accent"], 13, 700, mono=True),
+        _text(RIGHT_END, 42, f"UPTIME {stats['uptime'].upper()}", theme["dim"], 13, 600, "end", mono=True),
+        f'<path d="M{LEFT} 57.500H{RIGHT_END}" stroke="url(#line)" />',
+    ])
+    body = "\n  ".join(_identity(stats, theme) + [rail] + _numbers(stats, theme) + _technologies(stats, theme))
     summary = ", ".join(f"{i['name']} {i['percent']}%" for i in stats["technologies"])
-
-    return f"""<svg width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" \
+    css = (
+        f".spin{{transform-origin:{RADAR_X}px {RADAR_Y}px;animation:spin 60s linear infinite}}"
+        ".back{animation-direction:reverse;animation-duration:40s}"
+        ".pulse{animation:pulse 2.4s ease-in-out infinite}"
+        f".grow{{transform-origin:{RIGHT}px 0;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) backwards}}"
+        ".ring{animation:ring 1.3s ease-out backwards}"
+        "@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.3}}"
+        "@keyframes grow{from{transform:scaleX(0)}}@keyframes ring{from{stroke-dasharray:0 100}}"
+    )
+    return f"""<svg width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" \
 xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="card-title">
   <title id="card-title">GitHub stats for {escape(stats['username'])}: {escape(summary)}</title>
-  <style>
-    text {{ font: {FONT_SIZE}px {FONT}; font-variant-ligatures: none; white-space: pre; }}
-    .title {{ font-size: {TITLE_SIZE}px; font-weight: bold; }}
-    .bold {{ font-weight: bold; }}
-    .small {{ font-size: {SMALL_SIZE}px; }}
-    .in {{ animation: in .5s ease-out backwards; }}
-    .bar {{ transform-origin: {MARGIN + BOX_PAD}px 0; animation: grow 1s ease-out backwards; }}
-    .cursor {{ animation: blink 1.2s step-end infinite; }}
-    @keyframes in {{ from {{ opacity: 0; transform: translateX(-4px); }} }}
-    @keyframes grow {{ from {{ transform: scaleX(0); }} }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .in, .bar, .cursor {{ animation: none; }} }}
-  </style>
-  <linearGradient id="logo" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="{theme['logo_from']}" /><stop offset="1" stop-color="{theme['logo_to']}" />
-  </linearGradient>
-  <rect x=".5" y=".5" width="{WIDTH - 1}" height="{height - 1}" rx="10" fill="{theme['bg']}" stroke="{theme['border']}" />
+  {_style(css)}
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="{theme['glow']}" stop-opacity="{theme['glow_opacity']}" /><stop offset="1" stop-color="{theme['glow']}" stop-opacity="0" /></radialGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="{LEFT}" y1="0" x2="{RIGHT_END}" y2="0"><stop offset="0" stop-color="{theme['accent']}" /><stop offset="1" stop-color="{theme['border']}" /></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="{theme['dots']}" /></pattern>
+  </defs>
+  <rect x=".5" y=".5" width="{WIDTH - 1}" height="{HEIGHT - 1}" rx="16" fill="{theme['bg']}" stroke="{theme['border']}" />
+  <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#dots)" />
+  {corners}
+  {header}
   {body}
+</svg>
+"""
+
+
+def render_button(label, value, mode="dark"):
+    theme = THEMES[mode]
+    return f"""<svg width="{BUTTON_WIDTH}" height="{BUTTON_HEIGHT}" viewBox="0 0 {BUTTON_WIDTH} {BUTTON_HEIGHT}" \
+xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{escape(label)}">
+  {_style()}
+  <rect x="3.500" y="4.500" width="{BUTTON_WIDTH - 7}" height="{BUTTON_HEIGHT - 9}" rx="12" fill="{theme['bg']}" stroke="{theme['accent']}" stroke-opacity=".55" />
+  {_text(20, 27, label.upper(), theme['accent'], 12, 700, mono=True)}
+  {_text(20, 46, value, theme['text'], 14, 500)}
+  <path d="M251 37l10 -10m-8 0h8v8" fill="none" stroke="{theme['accent']}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 """
