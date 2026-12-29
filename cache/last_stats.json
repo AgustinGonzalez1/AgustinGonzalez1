@@ -1,8 +1,8 @@
 {
-  "commits": 3643,
+  "commits": 3645,
   "contact_discord": "agustin.dev",
-  "contributions": 5604,
-  "contributions_year": 1966,
+  "contributions": 5619,
+  "contributions_year": 1981,
   "followers": 10,
   "hobby_real": "Making YouTube videos",
   "hobby_software": "Web Scraping",
@@ -10,11 +10,11 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 387529,
-  "loc_deleted": 167381,
+  "loc_added": 387693,
+  "loc_deleted": 167454,
   "location": "Argentina",
   "os_list": "Linux, Windows",
-  "pull_requests": 897,
+  "pull_requests": 898,
   "pull_requests_merged": 853,
   "repos_contributed": 17,
   "repos_owned": 76,
@@ -27,7 +27,7 @@
     },
     {
       "name": "React",
-      "percent": 20.9
+      "percent": 20.8
     },
     {
       "name": "JavaScript",
@@ -59,7 +59,7 @@
     },
     {
       "name": "Other",
-      "percent": 3.7
+      "percent": 3.8
     }
   ],
   "uptime": "4 years, 14 days",
