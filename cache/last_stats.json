@@ -1,8 +1,8 @@
 {
-  "commits": 3646,
+  "commits": 3657,
   "contact_discord": "agustin.dev",
-  "contributions": 5622,
-  "contributions_year": 1981,
+  "contributions": 5649,
+  "contributions_year": 2008,
   "followers": 10,
   "hobby_real": "Making YouTube videos",
   "hobby_software": "Web Scraping",
@@ -10,12 +10,12 @@
   "languages_real": [
     "Spanish"
   ],
-  "loc_added": 388696,
-  "loc_deleted": 168171,
+  "loc_added": 392150,
+  "loc_deleted": 170672,
   "location": "Argentina",
   "os_list": "Linux, Windows",
-  "pull_requests": 900,
-  "pull_requests_merged": 853,
+  "pull_requests": 912,
+  "pull_requests_merged": 857,
   "repos_contributed": 17,
   "repos_owned": 76,
   "role": "Full Stack Developer",
@@ -23,39 +23,39 @@
   "technologies": [
     {
       "name": "Vue.js",
-      "percent": 26.6
+      "percent": 26.4
     },
     {
       "name": "React",
-      "percent": 20.8
+      "percent": 20.6
     },
     {
       "name": "JavaScript",
-      "percent": 8.3
+      "percent": 8.6
     },
     {
       "name": "HTML",
-      "percent": 8.1
+      "percent": 8.0
     },
     {
       "name": "Next.js",
-      "percent": 7.8
+      "percent": 7.7
+    },
+    {
+      "name": "CSS",
+      "percent": 7.5
     },
     {
       "name": "Express",
       "percent": 7.5
     },
     {
-      "name": "CSS",
-      "percent": 7.4
-    },
-    {
       "name": "Python",
-      "percent": 6.1
+      "percent": 6.0
     },
     {
       "name": "Astro",
-      "percent": 3.6
+      "percent": 3.9
     },
     {
       "name": "Other",
