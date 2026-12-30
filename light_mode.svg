@@ -9,7 +9,7 @@
   <rect x=".5" y=".5" width="849" height="485" rx="16" fill="#fbfaff" stroke="#ddd6ee" />
   <rect width="850" height="486" rx="16" fill="url(#dots)" />
   <g transform="translate(0 0) scale(1 1)"><path d="M12 28V12H28" fill="none" stroke="#7440d4" stroke-opacity=".8" stroke-width="1.5" /></g><g transform="translate(850 0) scale(-1 1)"><path d="M12 28V12H28" fill="none" stroke="#7440d4" stroke-opacity=".8" stroke-width="1.5" /></g><g transform="translate(0 486) scale(1 -1)"><path d="M12 28V12H28" fill="none" stroke="#7440d4" stroke-opacity=".8" stroke-width="1.5" /></g><g transform="translate(850 486) scale(-1 -1)"><path d="M12 28V12H28" fill="none" stroke="#7440d4" stroke-opacity=".8" stroke-width="1.5" /></g>
-  <circle class="pulse" cx="36" cy="37.500" r="4" fill="#15803d" /><text x="48" y="42" fill="#7440d4" font-size="13" font-weight="700" class="m">ARGENTINA</text><text x="818" y="42" fill="#625c7d" font-size="13" font-weight="600" class="m" text-anchor="end">UPTIME 4 YEARS, 14 DAYS</text><path d="M32 57.500H818" stroke="url(#line)" />
+  <circle class="pulse" cx="36" cy="37.500" r="4" fill="#15803d" /><text x="48" y="42" fill="#7440d4" font-size="13" font-weight="700" class="m">ARGENTINA</text><text x="818" y="42" fill="#625c7d" font-size="13" font-weight="600" class="m" text-anchor="end">UPTIME 4 YEARS, 15 DAYS</text><path d="M32 57.500H818" stroke="url(#line)" />
   <circle cx="154" cy="162" r="120" fill="url(#glow)" />
   <circle class="spin" cx="154" cy="162" r="78" fill="none" stroke="#7440d4" stroke-opacity=".7" stroke-dasharray="6 5" />
   <circle class="spin back" cx="154" cy="162" r="64" fill="none" stroke="#7440d4" stroke-opacity=".55" stroke-width="1.5" pathLength="100" stroke-dasharray="14 6 3 10" />
